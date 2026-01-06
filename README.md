@@ -53,6 +53,21 @@ git clone https://github.com/[ユーザー名]/expense-manager.git
 
 2. `index.html` をブラウザで開く
 
+### Google Spreadsheet連携（オプション）
+
+データをGoogle Spreadsheetにバックアップし、複数デバイス間で同期できます。
+
+**設定手順**:
+1. `GAS_SETUP_GUIDE.md` を参照
+2. Google Spreadsheetを作成
+3. Apps Scriptをデプロイ
+4. `js/config.js` にURLを設定
+
+**機能**:
+- 自動バックアップ（5分ごと）
+- 手動同期・復元
+- 複数デバイス間でデータ共有
+
 ### GitHub Pagesで公開
 
 1. GitHubリポジトリの Settings → Pages

@@ -98,6 +98,17 @@ body {
     box-shadow: var(--shadow-md);
 }
 
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-lg);
+}
+
+.header-text {
+    flex: 1;
+}
+
 .app-title {
     font-size: 2rem;
     font-weight: 700;
@@ -108,6 +119,50 @@ body {
     font-size: 1rem;
     opacity: 0.9;
     font-weight: 300;
+}
+
+/* 同期コントロール */
+.sync-controls {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.btn-sync {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: var(--spacing-xs) var(--spacing-md);
+    font-size: 0.875rem;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+}
+
+.btn-sync:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+.sync-status {
+    font-size: 0.75rem;
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--border-radius-sm);
+    min-width: 80px;
+    text-align: center;
+}
+
+.sync-status-info {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+.sync-status-success {
+    background-color: var(--secondary-color);
+    color: white;
+}
+
+.sync-status-error {
+    background-color: var(--danger-color);
+    color: white;
 }
 
 /* ========================================
@@ -453,6 +508,16 @@ body {
    レスポンシブデザイン
    ======================================== */
 @media (max-width: 768px) {
+    .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .sync-controls {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
     .app-title {
         font-size: 1.5rem;
     }

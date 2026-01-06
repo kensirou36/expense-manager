@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,12 +8,26 @@
     <title>支出管理アプリ</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
     <!-- ヘッダー -->
     <header class="header">
         <div class="container">
-            <h1 class="app-title">💰 支出管理アプリ</h1>
-            <p class="app-subtitle">あなたの支出を簡単に記録・管理</p>
+            <div class="header-content">
+                <div class="header-text">
+                    <h1 class="app-title">💰 支出管理アプリ</h1>
+                    <p class="app-subtitle">あなたの支出を簡単に記録・管理</p>
+                </div>
+                <div class="sync-controls">
+                    <button id="sync-btn" class="btn btn-sync" title="Spreadsheetに同期">
+                        🔄 同期
+                    </button>
+                    <button id="restore-btn" class="btn btn-sync" title="Spreadsheetから復元">
+                        📥 復元
+                    </button>
+                    <span id="sync-status" class="sync-status"></span>
+                </div>
+            </div>
         </div>
     </header>
 
@@ -57,12 +72,14 @@
 
                             <div class="form-group">
                                 <label for="amount">金額（円）</label>
-                                <input type="number" id="amount" name="amount" min="0" max="9999999" required placeholder="0">
+                                <input type="number" id="amount" name="amount" min="0" max="9999999" required
+                                    placeholder="0">
                             </div>
 
                             <div class="form-group">
                                 <label for="memo">メモ（任意）</label>
-                                <textarea id="memo" name="memo" rows="3" maxlength="200" placeholder="詳細を入力..."></textarea>
+                                <textarea id="memo" name="memo" rows="3" maxlength="200"
+                                    placeholder="詳細を入力..."></textarea>
                             </div>
 
                             <button type="submit" class="btn btn-primary">💾 保存</button>
@@ -92,7 +109,7 @@
                 <section id="summary-tab" class="tab-pane">
                     <div class="card">
                         <h2 class="section-title">カテゴリ別集計</h2>
-                        
+
                         <!-- 期間選択 -->
                         <div class="period-selector">
                             <label for="period">集計期間:</label>
@@ -129,8 +146,11 @@
     </footer>
 
     <!-- JavaScript -->
+    <script src="js/config.js"></script>
     <script src="js/storage.js"></script>
     <script src="js/utils.js"></script>
+    <script src="js/sync.js"></script>
     <script src="js/app.js"></script>
 </body>
+
 </html>

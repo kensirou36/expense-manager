@@ -53,6 +53,27 @@ function setupEventListeners() {
 
     // 期間選択
     periodSelect.addEventListener('change', renderCategorySummary);
+
+    // 同期ボタン
+    const syncBtn = document.getElementById('sync-btn');
+    const restoreBtn = document.getElementById('restore-btn');
+
+    if (syncBtn) {
+        syncBtn.addEventListener('click', async () => {
+            await syncData();
+        });
+    }
+
+    if (restoreBtn) {
+        restoreBtn.addEventListener('click', async () => {
+            if (confirm('Spreadsheetからデータを復元しますか？\n現在のlocalStorageのデータは上書きされます。')) {
+                await restoreFromSpreadsheet();
+            }
+        });
+    }
+
+    // 自動同期開始
+    startAutoSync();
 }
 
 /**
