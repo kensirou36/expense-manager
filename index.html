@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="シンプルで使いやすい支出管理アプリ">
+    <title>支出管理アプリ</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- ヘッダー -->
+    <header class="header">
+        <div class="container">
+            <h1 class="app-title">💰 支出管理アプリ</h1>
+            <p class="app-subtitle">あなたの支出を簡単に記録・管理</p>
+        </div>
+    </header>
+
+    <!-- メインコンテンツ -->
+    <main class="main-content">
+        <div class="container">
+            <!-- タブナビゲーション -->
+            <nav class="tab-nav">
+                <button class="tab-button active" data-tab="record">📝 記録</button>
+                <button class="tab-button" data-tab="list">📋 一覧</button>
+                <button class="tab-button" data-tab="summary">📊 集計</button>
+            </nav>
+
+            <!-- タブコンテンツ -->
+            <div class="tab-content">
+                <!-- 記録タブ -->
+                <section id="record-tab" class="tab-pane active">
+                    <div class="card">
+                        <h2 class="section-title">支出を記録</h2>
+                        <form id="expense-form" class="expense-form">
+                            <div class="form-group">
+                                <label for="date">日付</label>
+                                <input type="date" id="date" name="date" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="category">カテゴリ</label>
+                                <select id="category" name="category" required>
+                                    <option value="">選択してください</option>
+                                    <option value="食費">🍔 食費</option>
+                                    <option value="交通費">🚃 交通費</option>
+                                    <option value="娯楽費">🎮 娯楽費</option>
+                                    <option value="光熱費">💡 光熱費</option>
+                                    <option value="通信費">📱 通信費</option>
+                                    <option value="医療費">🏥 医療費</option>
+                                    <option value="日用品">🧴 日用品</option>
+                                    <option value="衣服・美容">👔 衣服・美容</option>
+                                    <option value="教育・書籍">📚 教育・書籍</option>
+                                    <option value="その他">📦 その他</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="amount">金額（円）</label>
+                                <input type="number" id="amount" name="amount" min="0" max="9999999" required placeholder="0">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="memo">メモ（任意）</label>
+                                <textarea id="memo" name="memo" rows="3" maxlength="200" placeholder="詳細を入力..."></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary">💾 保存</button>
+                        </form>
+                    </div>
+
+                    <!-- 最近の支出 -->
+                    <div class="card">
+                        <h2 class="section-title">最近の支出</h2>
+                        <div id="recent-expenses" class="recent-expenses">
+                            <p class="empty-state">まだ支出が記録されていません</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 一覧タブ -->
+                <section id="list-tab" class="tab-pane">
+                    <div class="card">
+                        <h2 class="section-title">全ての支出</h2>
+                        <div id="expense-list" class="expense-list">
+                            <p class="empty-state">まだ支出が記録されていません</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 集計タブ -->
+                <section id="summary-tab" class="tab-pane">
+                    <div class="card">
+                        <h2 class="section-title">カテゴリ別集計</h2>
+                        
+                        <!-- 期間選択 -->
+                        <div class="period-selector">
+                            <label for="period">集計期間:</label>
+                            <select id="period" name="period">
+                                <option value="current-month">今月</option>
+                                <option value="last-month">先月</option>
+                                <option value="last-3-months">過去3ヶ月</option>
+                                <option value="last-6-months">過去6ヶ月</option>
+                                <option value="all">全期間</option>
+                            </select>
+                        </div>
+
+                        <!-- 合計金額 -->
+                        <div class="total-amount">
+                            <span class="total-label">合計支出:</span>
+                            <span id="total-amount" class="total-value">¥0</span>
+                        </div>
+
+                        <!-- カテゴリ別集計テーブル -->
+                        <div id="category-summary" class="category-summary">
+                            <p class="empty-state">まだ支出が記録されていません</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- フッター -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 支出管理アプリ | Version 1.0</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/storage.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
